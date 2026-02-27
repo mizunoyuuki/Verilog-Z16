@@ -1,0 +1,75 @@
+#! /usr/bin/vvp
+:ivl_version "11.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x55ee6a8b1a30 .scope module, "problem2_tb" "problem2_tb" 2 1;
+ .timescale 0 0;
+v0x55ee6a8c6330_0 .var "i_p0", 7 0;
+v0x55ee6a8c6410_0 .var "i_p1", 7 0;
+v0x55ee6a8c64f0_0 .var "i_p2", 7 0;
+v0x55ee6a8c65b0_0 .net "o_op", 7 0, L_0x55ee6a8c6970;  1 drivers
+S_0x55ee6a8b1bc0 .scope module, "DUT" "problem2" 2 13, 3 1 0, S_0x55ee6a8b1a30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "p0";
+    .port_info 1 /INPUT 8 "p1";
+    .port_info 2 /INPUT 8 "p2";
+    .port_info 3 /OUTPUT 8 "op";
+L_0x55ee6a8c66a0 .functor OR 8, v0x55ee6a8c6330_0, v0x55ee6a8c6330_0, C4<00000000>, C4<00000000>;
+v0x55ee6a877cf0_0 .net *"_ivl_0", 7 0, L_0x55ee6a8c66a0;  1 drivers
+v0x55ee6a8c5c60_0 .net *"_ivl_4", 7 0, L_0x55ee6a8c6810;  1 drivers
+L_0x7a60f2736018 .functor BUFT 1, C4<0000000>, C4<0>, C4<0>, C4<0>;
+v0x55ee6a8c5d40_0 .net *"_ivl_7", 6 0, L_0x7a60f2736018;  1 drivers
+v0x55ee6a8c5e30_0 .net "op", 7 0, L_0x55ee6a8c6970;  alias, 1 drivers
+v0x55ee6a8c5f10_0 .net "p0", 7 0, v0x55ee6a8c6330_0;  1 drivers
+v0x55ee6a8c6040_0 .net "p1", 7 0, v0x55ee6a8c6330_0;  alias, 1 drivers
+v0x55ee6a8c6100_0 .net "p2", 7 0, v0x55ee6a8c6330_0;  alias, 1 drivers
+v0x55ee6a8c61f0_0 .net "w_i", 0 0, L_0x55ee6a8c6740;  1 drivers
+L_0x55ee6a8c6740 .part L_0x55ee6a8c66a0, 0, 1;
+L_0x55ee6a8c6810 .concat [ 1 7 0 0], L_0x55ee6a8c6740, L_0x7a60f2736018;
+L_0x55ee6a8c6970 .arith/sum 8, L_0x55ee6a8c6810, v0x55ee6a8c6330_0;
+    .scope S_0x55ee6a8b1a30;
+T_0 ;
+    %vpi_call 2 9 "$dumpfile", "wave.vcd" {0 0 0};
+    %vpi_call 2 10 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x55ee6a8b1a30 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x55ee6a8b1a30;
+T_1 ;
+    %pushi/vec4 85, 0, 8;
+    %store/vec4 v0x55ee6a8c6330_0, 0, 8;
+    %pushi/vec4 119, 0, 8;
+    %store/vec4 v0x55ee6a8c6410_0, 0, 8;
+    %pushi/vec4 1, 0, 8;
+    %store/vec4 v0x55ee6a8c64f0_0, 0, 8;
+    %delay 2, 0;
+    %vpi_call 2 25 "$display", "o_p = %02x", v0x55ee6a8c65b0_0 {0 0 0};
+    %pushi/vec4 240, 0, 8;
+    %store/vec4 v0x55ee6a8c6330_0, 0, 8;
+    %pushi/vec4 85, 0, 8;
+    %store/vec4 v0x55ee6a8c6410_0, 0, 8;
+    %pushi/vec4 90, 0, 8;
+    %store/vec4 v0x55ee6a8c64f0_0, 0, 8;
+    %delay 2, 0;
+    %vpi_call 2 30 "$display", "o_p = %02x", v0x55ee6a8c65b0_0 {0 0 0};
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x55ee6a8c6330_0, 0, 8;
+    %pushi/vec4 136, 0, 8;
+    %store/vec4 v0x55ee6a8c6410_0, 0, 8;
+    %pushi/vec4 17, 0, 8;
+    %store/vec4 v0x55ee6a8c64f0_0, 0, 8;
+    %delay 2, 0;
+    %vpi_call 2 35 "$display", "o_p = %02x", v0x55ee6a8c65b0_0 {0 0 0};
+    %vpi_call 2 36 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "problem2_tb.v";
+    "problem2.v";

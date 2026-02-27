@@ -1,0 +1,36 @@
+$date
+	Wed Feb 25 11:51:33 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module problem3_tb $end
+$scope module DUT $end
+$var wire 16 ! n_p0 [15:0] $end
+$var wire 16 " o [15:0] $end
+$var wire 16 # p0 [15:0] $end
+$var wire 16 $ p1 [15:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b111100001111 $
+b111100001111 #
+b0 "
+b1111000011110000 !
+$end
+#2
+b100010000010001 "
+b1100110010011001 !
+b110011000110011 $
+b11001101100110 #
+#4
+b100010001001000 "
+b1110110111001011 !
+b101011001111000 $
+b1001000110100 #
+#6

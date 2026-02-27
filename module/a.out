@@ -1,0 +1,90 @@
+#! /usr/bin/vvp
+:ivl_version "11.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x584f4cb3d840 .scope module, "AdditionOperator" "AdditionOperator" 2 1;
+ .timescale 0 0;
+v0x584f4cb53840_0 .var "r_a", 0 0;
+v0x584f4cb53950_0 .var "r_b", 0 0;
+v0x584f4cb53a60_0 .var "r_x", 0 0;
+o0x7e86ee2e82e8 .functor BUFZ 1, C4<z>; HiZ drive
+v0x584f4cb53b50_0 .net "w_c", 0 0, o0x7e86ee2e82e8;  0 drivers
+v0x584f4cb53bf0_0 .net "w_s", 0 0, L_0x584f4cb54030;  1 drivers
+S_0x584f4cb3d9d0 .scope module, "FA" "FullAdder" 2 15, 3 1 0, S_0x584f4cb3d840;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "i_a";
+    .port_info 1 /INPUT 1 "i_b";
+    .port_info 2 /INPUT 1 "i_x";
+    .port_info 3 /OUTPUT 1 "o_c";
+    .port_info 4 /OUTPUT 1 "o_s";
+L_0x584f4cb54150 .functor OR 1, L_0x584f4cb53d30, L_0x584f4cb53ef0, C4<0>, C4<0>;
+v0x584f4cb53140_0 .net "i_a", 0 0, v0x584f4cb53840_0;  1 drivers
+v0x584f4cb53200_0 .net "i_b", 0 0, v0x584f4cb53950_0;  1 drivers
+v0x584f4cb532d0_0 .net "i_x", 0 0, v0x584f4cb53a60_0;  1 drivers
+v0x584f4cb533d0_0 .net "o_c", 0 0, o0x7e86ee2e82e8;  alias, 0 drivers
+v0x584f4cb53470_0 .net "o_s", 0 0, L_0x584f4cb54030;  alias, 1 drivers
+v0x584f4cb53560_0 .net "oc", 0 0, L_0x584f4cb54150;  1 drivers
+v0x584f4cb53600_0 .net "w_c_ab", 0 0, L_0x584f4cb53d30;  1 drivers
+v0x584f4cb536d0_0 .net "w_c_abx", 0 0, L_0x584f4cb53ef0;  1 drivers
+v0x584f4cb537a0_0 .net "w_s_ab", 0 0, L_0x584f4cb53df0;  1 drivers
+S_0x584f4cb3fbb0 .scope module, "HA1" "HalfAdder" 3 13, 4 1 0, S_0x584f4cb3d9d0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "i_a";
+    .port_info 1 /INPUT 1 "i_b";
+    .port_info 2 /OUTPUT 1 "o_c";
+    .port_info 3 /OUTPUT 1 "o_s";
+L_0x584f4cb53d30 .functor AND 1, v0x584f4cb53840_0, v0x584f4cb53950_0, C4<1>, C4<1>;
+L_0x584f4cb53df0 .functor XOR 1, v0x584f4cb53840_0, v0x584f4cb53950_0, C4<0>, C4<0>;
+v0x584f4cb3fe00_0 .net "i_a", 0 0, v0x584f4cb53840_0;  alias, 1 drivers
+v0x584f4cb528b0_0 .net "i_b", 0 0, v0x584f4cb53950_0;  alias, 1 drivers
+v0x584f4cb52970_0 .net "o_c", 0 0, L_0x584f4cb53d30;  alias, 1 drivers
+v0x584f4cb52a10_0 .net "o_s", 0 0, L_0x584f4cb53df0;  alias, 1 drivers
+S_0x584f4cb52b50 .scope module, "HA2" "HalfAdder" 3 20, 4 1 0, S_0x584f4cb3d9d0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "i_a";
+    .port_info 1 /INPUT 1 "i_b";
+    .port_info 2 /OUTPUT 1 "o_c";
+    .port_info 3 /OUTPUT 1 "o_s";
+L_0x584f4cb53ef0 .functor AND 1, L_0x584f4cb53df0, v0x584f4cb53a60_0, C4<1>, C4<1>;
+L_0x584f4cb54030 .functor XOR 1, L_0x584f4cb53df0, v0x584f4cb53a60_0, C4<0>, C4<0>;
+v0x584f4cb52dc0_0 .net "i_a", 0 0, L_0x584f4cb53df0;  alias, 1 drivers
+v0x584f4cb52e60_0 .net "i_b", 0 0, v0x584f4cb53a60_0;  alias, 1 drivers
+v0x584f4cb52f00_0 .net "o_c", 0 0, L_0x584f4cb53ef0;  alias, 1 drivers
+v0x584f4cb52fd0_0 .net "o_s", 0 0, L_0x584f4cb54030;  alias, 1 drivers
+    .scope S_0x584f4cb3d840;
+T_0 ;
+    %vpi_call 2 4 "$dumpfile", "wave.vcd" {0 0 0};
+    %vpi_call 2 5 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x584f4cb3d840 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x584f4cb3d840;
+T_1 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x584f4cb53840_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x584f4cb53950_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x584f4cb53a60_0, 0, 1;
+    %delay 2, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x584f4cb53840_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x584f4cb53950_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x584f4cb53a60_0, 0, 1;
+    %delay 2, 0;
+    %vpi_call 2 33 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "Basic.v";
+    "FullAdder.v";
+    "HalfAdder.v";

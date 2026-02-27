@@ -1,0 +1,56 @@
+$date
+	Wed Feb 25 11:16:45 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module Problem_tb $end
+$var wire 8 ! o_op [7:0] $end
+$var reg 8 " i_p0 [7:0] $end
+$var reg 8 # i_p1 [7:0] $end
+$var reg 8 $ i_p2 [7:0] $end
+$scope module DTU $end
+$var wire 8 % op [7:0] $end
+$var wire 8 & p0 [7:0] $end
+$var wire 8 ' p1 [7:0] $end
+$var wire 8 ( p2 [7:0] $end
+$var wire 8 ) w_p0 [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 )
+b0 (
+b0 '
+b0 &
+b0 %
+b0 $
+b0 #
+b0 "
+b0 !
+$end
+#2
+b10001101 !
+b10001101 %
+b101 )
+b10001000 $
+b10001000 (
+b1010101 #
+b1010101 '
+b1111 "
+b1111 &
+#4
+b10001 !
+b10001 %
+b0 )
+b10001 $
+b10001 (
+b10000001 #
+b10000001 '
+b1110100 "
+b1110100 &
+#6

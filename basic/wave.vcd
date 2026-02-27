@@ -1,0 +1,37 @@
+$date
+	Thu Feb 26 04:05:28 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module shift_tb $end
+$var wire 16 ! o_data [15:0] $end
+$var reg 16 " i_data [15:0] $end
+$var reg 16 # i_num [15:0] $end
+$scope module DUT $end
+$var wire 16 $ i_data [15:0] $end
+$var wire 16 % i_num [15:0] $end
+$var wire 16 & o_data [15:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx &
+bx %
+bx $
+bx #
+bx "
+bx !
+$end
+#2
+b100000 !
+b100000 &
+b101 #
+b101 %
+b1 "
+b1 $
+#4

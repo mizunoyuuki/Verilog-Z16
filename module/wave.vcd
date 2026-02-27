@@ -1,0 +1,59 @@
+$date
+	Wed Feb 25 09:13:22 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module AdditionOperator $end
+$var wire 1 ! w_c $end
+$var wire 1 " w_s $end
+$var reg 1 # r_a $end
+$var reg 1 $ r_b $end
+$var reg 1 % r_x $end
+$scope module FA $end
+$var wire 1 # i_a $end
+$var wire 1 $ i_b $end
+$var wire 1 % i_x $end
+$var wire 1 ! o_c $end
+$var wire 1 & oc $end
+$var wire 1 ' w_s_ab $end
+$var wire 1 ( w_c_abx $end
+$var wire 1 ) w_c_ab $end
+$var wire 1 " o_s $end
+$scope module HA1 $end
+$var wire 1 # i_a $end
+$var wire 1 $ i_b $end
+$var wire 1 ) o_c $end
+$var wire 1 ' o_s $end
+$upscope $end
+$scope module HA2 $end
+$var wire 1 ' i_a $end
+$var wire 1 % i_b $end
+$var wire 1 ( o_c $end
+$var wire 1 " o_s $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0)
+1(
+1'
+1&
+1%
+1$
+0#
+0"
+z!
+$end
+#2
+0&
+0(
+0'
+0%
+0$
+#4
