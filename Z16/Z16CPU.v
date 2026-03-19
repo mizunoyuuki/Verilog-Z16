@@ -8,12 +8,16 @@ reg  [15:0]  r_pc;       // クロック毎に2増加するプログラムカウ
 wire [15:0]  w_instr;    //
 wire [3:0]   w_rs1_addr; // RS1アドレス信号線
 wire [15:0]  w_rs1_data; // RS1のデータ
+wire [3:0]   w_rs2_addr; // RS2アドレス信号線
+wire [15:0]  w_rs2_data; // RS2のデータ
 wire [15:0]  w_imm;      // 即値信号線
 wire [3:0]   w_rd_addr;  // RDアドレス信号線
 wire         w_rd_wen;   // レジスタ書き込み有効化信号線
 wire         w_mem_wen;  // メモリ書き込み有効化信号線
 wire [3:0]   w_alu_ctrl; // ALU演算制御信号線
 wire [15:0]  w_alu_data; // ALUの演算結果
+//
+wire [15:0]  w_mem_rdata;
 
 
 
@@ -25,19 +29,19 @@ always @(posedge i_clk) begin
 	end
 end
 
-Z16InstrMem InstrMem(
+Z16InstrMemory InstrMem(
 	.i_addr   (r_pc),
 
 	.o_instr  (w_instr)
 );
 
-Z16DataMem DataMem(
-	.i_clk   (),
-	.i_addr  (),
-	.i_web   (),
-	.i_data  (),
+Z16DataMemory DataMem(
+	.i_clk   (i_clk),
+	.i_addr  (w_alu_data),
+	.i_wen   (w_mem_wen),
+	.i_data  (w_rs2_data),
 
-	.o_data  ()
+	.o_data  (w_mem_rdata)
 );
 
 // LOAD命令
@@ -53,6 +57,7 @@ Z16Decoder Decoder(
 
 	.o_rd_addr  (w_rd_addr),
 	.o_rs1_addr (w_rs1_addr),
+	.o_rs2_addr (w_rs2_addr),
 	.o_imm      (w_imm),
 	.o_rd_wen   (w_rd_wen),
 	.o_mem_wen  (w_mem_wen),
@@ -64,7 +69,7 @@ Z16ALU ALU(
 	.i_data_b   (w_imm),
 	.i_ctrl     (w_alu_ctrl),
 	.o_data     (w_alu_data)
-
+);
 
 Z16RegisterFile RegFile(
 	.i_clk       (i_clk),
@@ -72,11 +77,11 @@ Z16RegisterFile RegFile(
 	.i_rs1_addr  (w_rs1_addr), // RS1のアドレスを接続
 	.o_rs1_data  (w_rs1_data), // RS1のデータを出力
 
-	.i_rs2_addr  (),
-	.o_rs2_addr  (),
-	.i_rd_data   (),
-	.i_rd_addr   (),
-	.i_rd_wen    (),
+	.i_rs2_addr  (w_rs2_addr),
+	.o_rs2_data  (w_rs2_data),
+	.i_rd_data   (w_mem_rdata),
+	.i_rd_addr   (w_rd_addr),
+	.i_rd_wen    (w_rd_wen)
 );
 
 // レジスタファイルからの値の読み出し
